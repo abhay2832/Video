@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No-Link Video Downloader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a32;color:white;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#172747}
+h1{font-size:23px}
+main{max-width:600px;margin:35px auto;padding:20px}
+.card{background:#1d2c4d;padding:22px;border-radius:18px}
+input{width:100%;padding:15px;border:0;border-radius:9px;margin:12px 0}
+button{padding:13px;border:0;border-radius:9px;background:#4169e1;color:white;font-weight:bold}
+select{padding:12px;border-radius:8px;width:100%;margin:12px 0}
+#status{color:#b9c8e8;font-size:13px;line-height:1.6}
+.notice{font-size:12px;color:#b9c8e8;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>▶ No-Link Video Downloader</h1>
+<p>Video detection and download</p>
+</header>
+<main>
+<div class="card">
+<h2>Download Video</h2>
+<p>Direct video URL डालें या नीचे दिए गए Browser में वेबसाइट खोलें।</p>
+<input id="url" type="url" placeholder="Video URL (optional)">
+<select id="quality">
+<option>Original Quality</option>
+<option>360p</option>
+<option>480p</option>
+<option>720p</option>
+<option>1080p</option>
+</select>
+<button onclick="download()">Download Video</button>
+<p id="status">Waiting for video...</p>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>Video Browser</h3>
+<input id="site" placeholder="Website address">
+<button onclick="openSite()">Open Website</button>
+<div id="browserInfo"></div>
+</div>
+<p class="notice">
+Note: एक सामान्य वेबसाइट दूसरी टैब की वीडियो नहीं पहचान सकती।
+बिना लिंक वीडियो पहचानने के लिए Android App या समर्थित
+Browser Extension आवश्यक है। DRM और protected streams
+डाउनलोड नहीं किए जाते।
+</p>
+</main>
+<script>
+function download(){
+let url=document.getElementById('url').value.trim();
+let status=document.getElementById('status');
+if(!url){status.innerText="Video URL नहीं दिया गया। इस वेबसाइट से दूसरी टैब की वीडियो नहीं पढ़ सकते।";return;}
+try{
+let u=new URL(url);
+if(!['http:','https:'].includes(u.protocol))throw Error();
+let a=document.createElement('a');
+a.href=u.href;
+a.download='';
+a.rel='noopener';
+document.body.appendChild(a);
+a.click();
+a.remove();
+status.innerText="Download request भेज दी गई।";
+}catch(e){status.innerText="सही URL डालें।";}
+}
+function openSite(){
+let s=document.getElementById('site').value.trim();
+if(!s)return;
+if(!/^https?:\/\//i.test(s))s='https://'+s;
+window.open(s,'_blank','noopener');
+}
+</script>
+</body>
+</html>
